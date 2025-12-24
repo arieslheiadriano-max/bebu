@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Christmas Letter</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff; /* Light blue background for a festive feel */
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #d32f2f; /* Red for Christmas */
+            font-size: 2.5em;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            width: 200px;
+            height: 200px;
+            background-color: #fff;
+            border: 2px solid #d32f2f;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .message {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s, visibility 0.5s;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .card.open .message {
+            opacity: 1;
+            visibility: visible;
+        }
+        .message p {
+            font-size: 1.2em;
+            color: #333;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Merry Christmas!</h1>
+    <p>Click on the pictures below to reveal special messages.</p>
+    <div class="container">
+        <div class="card" onclick="toggleCard(this)">
+            <img src="https://via.placeholder.com/200x200/ffcccc?text=Gift+1" alt="Christmas Gift 1">
+            <div class="message">
+                <p>Dear [Name], Wishing you joy and peace this holiday season!</p>
+            </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+            <img src="https://via.placeholder.com/200x200/ccffcc?text=Gift+2" alt="Christmas Gift 2">
+            <div class="message">
+                <p>May your days be filled with laughter and love!</p>
+            </div>
+        </div>
+        <div class="card" onclick="toggleCard(this)">
+            <img src="https://via.placeholder.com/200x200/ccccff?text=Gift+3" alt="Christmas Gift 3">
+            <div class="message">
+                <p>From all of us, a very Merry Christmas and a Happy New Year!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(card) {
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
